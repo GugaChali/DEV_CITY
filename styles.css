@@ -95,7 +95,7 @@ h1 {
 @media (max-width: 600px) {
     .nome {
         font-size: clamp(70px, 22vw, 140px);
-        bottom: 38vh;
+        bottom: 30vh;
     }
 
     .personagem {
