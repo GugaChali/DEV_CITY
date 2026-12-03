@@ -24,7 +24,7 @@ body {
     color: #ff3cac;
     font-size: clamp(80px, 25vw, 360px);
     position: absolute;
-    bottom: clamp(280px, 45vh, 500px);
+    bottom: clamp(180px, 30vh, 350px);
     text-align: center;
     width: 100%;
     z-index: 2;
