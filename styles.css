@@ -24,7 +24,7 @@ body {
     color: #ff3cac;
     font-size: clamp(80px, 25vw, 360px);
     position: absolute;
-    bottom: clamp(180px, 30vh, 350px);
+    bottom: clamp(400px, 60vh, 650px);
     text-align: center;
     width: 100%;
     z-index: 2;
@@ -95,7 +95,7 @@ h1 {
 @media (max-width: 600px) {
     .nome {
         font-size: clamp(70px, 22vw, 140px);
-        bottom: 30vh;
+        bottom: 48vh;
     }
 
     .personagem {
