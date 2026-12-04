@@ -219,7 +219,12 @@ h1 {
     }
 
     .nome {
-        font-size: clamp(3.5rem, 16vw, 9rem);
+        font-size: clamp(3.5rem, 13vw, 9rem);
+    }
+
+    .personagem {
+        /* Na tela estreita, a arte pode usar as margens reservadas ao texto. */
+        inline-size: calc(100% + 2 * var(--lado));
     }
 
     .textos,
