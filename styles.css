@@ -1,122 +1,251 @@
+/* Identidade visual: altere aqui o fundo, as cores gerais e o tamanho dos controles.
+   As cores individuais ficam nos atributos data-cor dos botões. */
+:root {
+    --fundo: #231536;
+    --destaque: #ffd319;
+    --branco: #fff;
+    --cor-personagem: #ff3cac;
+    --espaco: clamp(0.75rem, 2vw, 2rem);
+    --lado: clamp(1rem, 3vw, 3rem);
+    --controle: clamp(2.75rem, 5vw, 3.75rem);
+    --transicao: 180ms ease-out;
+}
 
 * {
-    margin: 0;
     box-sizing: border-box;
-    font-family: "Bangers", system-ui;
-}
-
-html,
-body {
-    width: 100%;
-    min-height: 100%;
 }
 
 body {
-    min-height: 100vh;
-    min-height: 100svh;
-    background-image: url("img/background2.jpg");
-    background-size: cover;
-    background-position: center;
-    overflow: hidden;
+    margin: 0;
+    background: var(--fundo) url("img/background2.jpg") center / cover no-repeat;
+    color: var(--branco);
+    font-family: "Bangers", Impact, system-ui, sans-serif;
+}
+
+h1, p, figure {
+    margin: 0;
+}
+
+/* Layout: as duas colunas laterais têm a mesma largura para centralizar o palco.
+   Áreas de Grid colocam nome, imagem, textos e botões no fluxo normal da página. */
+.cidade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas:
+        "textos palco ."
+        "controles controles controles";
+    grid-template-rows: 1fr auto;
+    gap: var(--espaco);
+    min-block-size: 100vh;
+    min-block-size: 100svh;
+    padding: var(--espaco) var(--lado);
+}
+
+.palco {
+    grid-area: palco;
+    align-self: center;
+    display: grid;
+    grid-template-rows: auto auto;
+    justify-items: center;
+    min-inline-size: 0;
 }
 
 .nome {
-    color: #ff3cac;
-    font-size: clamp(80px, 25vw, 360px);
-    position: absolute;
-    bottom: clamp(500px, 70vh, 750px);
+    grid-row: 1;
+    color: var(--cor-personagem);
+    font-size: clamp(3.5rem, min(15vw, 22svh), 18rem);
+    line-height: 1.05;
     text-align: center;
-    width: 100%;
-    z-index: 2;
+    overflow-wrap: anywhere;
+    max-inline-size: 100%;
+    text-shadow: 0 2px 8px rgb(0 0 0 / 55%);
+    transition: color var(--transicao);
 }
 
 .personagem {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    height: min(700px, 82vh);
-    max-width: 90vw;
+    grid-row: 2;
+    display: block;
+    inline-size: 100%;
+    block-size: min(57svh, 45rem);
     object-fit: contain;
-    object-position: bottom;
+    object-position: center bottom;
+}
+
+.personagem.entrada {
+    animation: aparecer var(--transicao) both;
 }
 
 .textos {
-    position: absolute;
-    bottom: clamp(40px, 8vh, 90px);
-    left: clamp(16px, 3vw, 40px);
-    z-index: 3;
+    grid-area: textos;
+    align-self: end;
+    text-shadow: 0 2px 5px #000, 0 0 18px #000;
 }
 
 .etiqueta {
-    font-size: clamp(16px, 2vw, 26px);
-    color: #ffd319;
+    color: var(--destaque);
+    font-size: clamp(1.125rem, 2vw, 1.625rem);
+}
+
+.etiqueta.gerando::after {
+    content: "";
+    display: inline-block;
+    inline-size: 0.72em;
+    block-size: 0.72em;
+    margin-inline-start: 0.4em;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: girar 850ms linear infinite;
 }
 
 h1 {
-    font-size: clamp(36px, 5vw, 72px);
-    color: #ffffff;
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    line-height: 1;
+    margin-block: 0.25em;
 }
 
 .texto-apoio {
-    font-size: clamp(11px, 1.2vw, 14px);
-    color: #ffffff;
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+}
+
+.controles {
+    grid-area: controles;
+    align-self: end;
 }
 
 .menu {
-    position: absolute;
-    bottom: clamp(16px, 4vh, 40px);
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
-    width: 100%;
-    gap: clamp(10px, 2vw, 20px);
-    z-index: 4;
+    gap: clamp(0.625rem, 2vw, 1.25rem);
+}
+
+.menu button {
+    display: grid;
+    place-items: center;
+    inline-size: var(--controle);
+    block-size: var(--controle);
+    padding: 0;
+    border: 2px solid var(--branco);
+    padding: 0;
+    border-radius: 50%;
+    color: var(--fundo);
+    cursor: pointer;
+    transition: transform var(--transicao), box-shadow var(--transicao);
 }
 
 .avatar {
-    width: clamp(42px, 5vw, 60px);
-    height: clamp(42px, 5vw, 60px);
-    border-radius: 50%;
+    overflow: hidden;
+    background: var(--fundo);
+}
+
+.avatar img {
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: cover;
     object-position: top;
-    border: 2px solid #ffffff;
-    cursor: pointer;
+    min-block-size: 0;
+}
+
+.avatar {
+    display: grid;
+    overflow: hidden;
+}
+
+.avatar[aria-pressed="true"] {
+    box-shadow: 0 0 0 3px var(--cor-personagem);
 }
 
 .voce {
-    background-color: #ffd319;
-    padding: clamp(12px, 1.5vw, 20px);
-    border-radius: 50%;
-    cursor: pointer;
+    background: var(--destaque);
+    font-size: 1.25rem;
 }
 
-/* Ajustes para telas pequenas */
-@media (max-width: 600px) {
+.voce[aria-disabled="true"] {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.menu button:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 5px;
+}
+
+@media (hover: hover) {
+    .menu button:not([aria-disabled="true"]):hover {
+        transform: translateY(-3px);
+    }
+}
+
+.erro {
+    max-inline-size: 36rem;
+    margin-inline: auto;
+    border-radius: 0.4rem;
+    background: var(--fundo);
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    font-size: 0.875rem;
+}
+
+.erro:not(:empty) {
+    margin-block-start: 0.75rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* Recorta apenas a ajuda visualmente, preservando sua leitura pelo leitor de tela. */
+.somente-leitor {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Em retrato estreito, uma coluna mantém a leitura na ordem do HTML.
+   Em paisagem baixa, reduza a arte e permita rolagem se o conteúdo precisar crescer. */
+@media (max-width: 50rem) and (orientation: portrait), (max-width: 36rem) {
+    .cidade {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "textos" "palco" "controles";
+        grid-template-rows: auto 1fr auto;
+    }
+
     .nome {
-        font-size: clamp(70px, 22vw, 140px);
-        bottom: 74vh;
+        font-size: clamp(3.5rem, 16vw, 9rem);
     }
 
     .personagem {
-        height: 65vh;
-        max-width: 100vw;
+        block-size: min(49svh, 38rem);
+    }
+}
+
+@media (max-height: 34rem) and (orientation: landscape) {
+    .cidade {
+        --espaco: 0.625rem;
+        --lado: 1rem;
     }
 
-    .textos {
-        bottom: 100px;
-        left: 16px;
+    .personagem {
+        block-size: 49svh;
+    }
+}
+
+@keyframes aparecer {
+    from { opacity: 0.65; }
+    to { opacity: 1; }
+}
+
+@keyframes girar {
+    to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nome, .menu button {
+        transition: none;
     }
 
-    h1 {
-        font-size: clamp(32px, 9vw, 48px);
-    }
-
-    .texto-apoio {
-        max-width: 240px;
-    }
-
-    .menu {
-        bottom: 20px;
+    .personagem.entrada, .etiqueta.gerando::after {
+        animation: none;
     }
 }
