@@ -216,7 +216,7 @@ h1 {
     }
 
     .personagem {
-        block-size: min(58svh, 38rem);
+        block-size: min(65svh, 38rem);
     }
 }
 
