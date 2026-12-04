@@ -43,7 +43,7 @@ h1, p, figure {
 
 .palco {
     grid-area: palco;
-    align-self: center;
+    align-self: end;
     display: grid;
     grid-template-rows: auto auto;
     justify-items: center;
@@ -216,7 +216,7 @@ h1 {
     }
 
     .personagem {
-        block-size: min(65svh, 38rem);
+        block-size: min(65svh, 58rem);
     }
 }
 
