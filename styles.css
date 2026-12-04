@@ -26,26 +26,23 @@ h1, p, figure {
     margin: 0;
 }
 
-/* Layout: as duas colunas laterais têm a mesma largura para centralizar o palco.
-   Áreas de Grid colocam nome, imagem, textos e botões no fluxo normal da página. */
+/* As colunas laterais simétricas centralizam o palco. Na mesma linha,
+   os controles ficam ao lado do retrato e deixam a base da página livre para a arte. */
 .cidade {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
-    grid-template-areas:
-        "textos palco ."
-        "controles controles controles";
-    grid-template-rows: 1fr auto;
+    grid-template-areas: "textos palco controles";
+    grid-template-rows: minmax(16rem, 1fr);
     gap: var(--espaco);
     min-block-size: 100vh;
     min-block-size: 100svh;
-    padding: var(--espaco) var(--lado);
+    padding: var(--espaco) var(--lado) 0;
 }
 
 .palco {
     grid-area: palco;
-    align-self: end;
     display: grid;
-    grid-template-rows: auto auto;
+    grid-template-rows: auto minmax(0, 1fr);
     justify-items: center;
     min-inline-size: 0;
 }
@@ -66,7 +63,11 @@ h1, p, figure {
     grid-row: 2;
     display: block;
     inline-size: 100%;
-    block-size: min(57svh, 45rem);
+    block-size: 100%;
+    min-block-size: 0;
+    /* A imagem ocupa o espaço que sobra abaixo do nome. As dimensões do
+       arquivo não aumentam a linha do Grid além do espaço disponível. */
+    contain: size;
     object-fit: contain;
     object-position: center bottom;
 }
@@ -111,6 +112,11 @@ h1 {
 .controles {
     grid-area: controles;
     align-self: end;
+}
+
+.textos,
+.controles {
+    padding-block-end: var(--espaco);
 }
 
 .menu {
@@ -203,20 +209,27 @@ h1 {
 }
 
 /* Em retrato estreito, uma coluna mantém a leitura na ordem do HTML.
-   Em paisagem baixa, reduza a arte e permita rolagem se o conteúdo precisar crescer. */
+   Em paisagem baixa, reduza os espaçamentos para dar mais espaço ao palco. */
 @media (max-width: 50rem) and (orientation: portrait), (max-width: 36rem) {
     .cidade {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "textos" "palco" "controles";
-        grid-template-rows: auto 1fr auto;
+        grid-template-rows: auto minmax(16rem, 1fr) auto;
+        padding-block-end: var(--espaco);
     }
 
     .nome {
-        font-size: clamp(3.5rem, 16vw, 9rem);
+        font-size: clamp(3.5rem, 13vw, 9rem);
     }
 
     .personagem {
-        block-size: min(65svh, 58rem);
+        /* Na tela estreita, a arte pode usar as margens reservadas ao texto. */
+        inline-size: calc(100% + 2 * var(--lado));
+    }
+
+    .textos,
+    .controles {
+        padding-block-end: 0;
     }
 }
 
@@ -224,10 +237,6 @@ h1 {
     .cidade {
         --espaco: 0.625rem;
         --lado: 1rem;
-    }
-
-    .personagem {
-        block-size: 49svh;
     }
 }
 
